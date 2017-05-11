@@ -1,15 +1,17 @@
 # Welcome to the seenada wiki!
 
 ## Seenada Design
-###Asset: 
+### Asset: 
 We shall work to protect the messages of our users.
-###Stakeholders: 
+### Stakeholders: 
 We shall work to protect the users of our application.
-###Adversary Model:
-We shall work to stop outside adversary's from intercepting and decoding messages, as the Client and Database are the attack surfaces for our adversaries. We shall also work to ensure that inside adversaries will not be able to read the messages of users, by not allowing them to pull the keys of our users to decode messages.
+### Adversary Model:
+We shall work to stop outside adversary's from intercepting and decrypting messages.
+We acknowledge that the Client communication with the server and the Database are the attack surfaces for our adversaries. 
+We shall also work to ensure that inside adversaries will not be able to read the messages and passwords of our users.
 
-###Design:
-In order to achieve end to end security, user account information and messages will be encrypted prior to being sent and stored. Using RSA, we will ensure that only those possessing the correct public and private keys will be able to decrypt messages. We will ensure that users are authenticated and do actions that they have been given permission to perform. We will ensure that our database is free from code injection by adversarial users. If any unusual actions are being performed by our users, it will be logged and they will be shut out of the system.
+### Design:
+In  order to achieve end to end security we will utilize Pretty Good Privacy with AES in CBC mode, RSA with OAEP, and SHA-512. Messages will be encrypted, messages will be hashed to get a tag, and the keys used to do the two prior steps will be encrypted. Passwords will be hashed with salt prior to being sent to the server. Decryption can only occur when the recipient has the correct public key from the sender and if the tag generated matches the tag the user sent. New public/private keys will be generated every session, ensuring forward security. 
 
 
  
